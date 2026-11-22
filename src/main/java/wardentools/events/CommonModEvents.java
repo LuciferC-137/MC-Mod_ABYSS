@@ -1,7 +1,6 @@
 package wardentools.events;
 
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -11,7 +10,6 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.FlowerPotBlock;
 import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.common.brewing.BrewingRecipeRegistry;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
 import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
@@ -25,8 +23,6 @@ import wardentools.entity.ModEntities;
 import wardentools.entity.custom.*;
 import wardentools.items.ItemRegistry;
 import wardentools.items.PotionRegistry;
-import wardentools.particle.ParticleRegistry;
-import wardentools.particle.custom.*;
 
 @Mod.EventBusSubscriber(modid = ModMain.MOD_ID, bus=Mod.EventBusSubscriber.Bus.MOD)
 public class CommonModEvents {
@@ -125,25 +121,4 @@ public class CommonModEvents {
 				CrystalGolemEntity::canSpawn,
                 SpawnPlacementRegisterEvent.Operation.OR);
     }
-
-	@SubscribeEvent
-	@SuppressWarnings("deprecation")
-	public static void registerParticles(RegisterParticleProvidersEvent event) {
-		Minecraft.getInstance().particleEngine.register(ParticleRegistry.ABYSS_AMBIENT.get(),
-				AbyssAmbient.Provider::new);
-		Minecraft.getInstance().particleEngine.register(ParticleRegistry.CORRUPTION.get(),
-				Corruption.Provider::new);
-		Minecraft.getInstance().particleEngine.register(ParticleRegistry.ABYSS_PORTAL.get(),
-				AbyssPortal.Provider::new);
-		Minecraft.getInstance().particleEngine.register(ParticleRegistry.RADIANCE.get(),
-				Radiance.Provider::new);
-		Minecraft.getInstance().particleEngine.register(ParticleRegistry.BLACK_CORRUPTION.get(),
-				BlackCorruption.Provider::new);
-		Minecraft.getInstance().particleEngine.register(ParticleRegistry.SHINE_PARTICLE.get(),
-				ShineParticle.Provider::new);
-		Minecraft.getInstance().particleEngine.register(ParticleRegistry.GLYPH_PARTICLE.get(),
-				GlyphParticle.Provider::new);
-		Minecraft.getInstance().particleEngine.register(ParticleRegistry.GLYPH_PARTICLE_ROTATING.get(),
-				GlyphParticleRotating.Provider::new);
-	}
 }

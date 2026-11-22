@@ -1,5 +1,6 @@
 package wardentools.events;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.BoatModel;
 import net.minecraft.client.model.ChestBoatModel;
@@ -12,6 +13,7 @@ import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.client.event.RegisterColorHandlersEvent;
 import net.minecraftforge.client.event.RegisterDimensionSpecialEffectsEvent;
+import net.minecraftforge.client.event.RegisterParticleProvidersEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.common.Mod;
@@ -32,6 +34,8 @@ import wardentools.gui.MenuRegistry;
 import wardentools.items.CrystalResonatorItem;
 import wardentools.items.ItemRegistry;
 import wardentools.items.ModItemProperties;
+import wardentools.particle.ParticleRegistry;
+import wardentools.particle.custom.*;
 import wardentools.weather.lightning.AbyssLightningRenderer;
 import wardentools.worldgen.dimension.ModDimensions;
 
@@ -151,5 +155,26 @@ public class ClientModEvents {
 				LivingSproutRenderer::new);
 		event.registerBlockEntityRenderer(BlockEntityRegistry.CRYSTAL_INFUSER_BLOCK_ENTITY.get(),
 				CrystalInfuserRenderer::new);
+	}
+
+	@SubscribeEvent
+	@SuppressWarnings("deprecation")
+	public static void registerParticles(RegisterParticleProvidersEvent event) {
+		Minecraft.getInstance().particleEngine.register(ParticleRegistry.ABYSS_AMBIENT.get(),
+				AbyssAmbient.Provider::new);
+		Minecraft.getInstance().particleEngine.register(ParticleRegistry.CORRUPTION.get(),
+				Corruption.Provider::new);
+		Minecraft.getInstance().particleEngine.register(ParticleRegistry.ABYSS_PORTAL.get(),
+				AbyssPortal.Provider::new);
+		Minecraft.getInstance().particleEngine.register(ParticleRegistry.RADIANCE.get(),
+				Radiance.Provider::new);
+		Minecraft.getInstance().particleEngine.register(ParticleRegistry.BLACK_CORRUPTION.get(),
+				BlackCorruption.Provider::new);
+		Minecraft.getInstance().particleEngine.register(ParticleRegistry.SHINE_PARTICLE.get(),
+				ShineParticle.Provider::new);
+		Minecraft.getInstance().particleEngine.register(ParticleRegistry.GLYPH_PARTICLE.get(),
+				GlyphParticle.Provider::new);
+		Minecraft.getInstance().particleEngine.register(ParticleRegistry.GLYPH_PARTICLE_ROTATING.get(),
+				GlyphParticleRotating.Provider::new);
 	}
 }
