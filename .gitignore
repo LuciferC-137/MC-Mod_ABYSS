@@ -16,6 +16,8 @@ out
 # gradle
 build
 .gradle
+gradle-debug.log
+build.log
 
 # other
 eclipse

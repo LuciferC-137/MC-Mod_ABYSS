@@ -8,7 +8,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -18,6 +17,7 @@ import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.joml.Vector3f;
+import org.slf4j.Logger;
 import wardentools.AbyssConfig;
 import wardentools.block.BlockRegistry;
 import wardentools.blockentity.ProtectorInvokerBlockEntity;
@@ -34,18 +34,16 @@ import wardentools.network.payloads.special_effects.*;
 import wardentools.particle.ParticleRegistry;
 import wardentools.particle.options.ShineParticleOptions;
 import wardentools.playerdata.ModCapabilities;
-import wardentools.playerdata.serializables.CompletedTasks;
-import wardentools.playerdata.serializables.KnownWindWhispers;
 import wardentools.sounds.ModMusics;
 import wardentools.sounds.ModSounds;
 import wardentools.sounds.music.AbyssMusicHelper;
 import wardentools.weather.AbyssWeatherEventClient;
 import wardentools.weather.AbyssWeatherManager;
 
-import java.lang.reflect.Method;
-
 @OnlyIn(Dist.CLIENT)
 public class ClientPayloadHandler implements IClientPayloadHandler {
+    private static final Logger LOGGER = LogUtils.getLogger();
+
     private final BlockParticleOption FENCE_PARTICLE
             = new BlockParticleOption(ParticleTypes.BLOCK,
             BlockRegistry.DARKTREE_FENCE.get().defaultBlockState());
@@ -81,23 +79,23 @@ public class ClientPayloadHandler implements IClientPayloadHandler {
 
     public void syncDataTask(SyncDataTaskToClient msg, ForgePayloadContext ctx) {
         handleDataOnNetwork(() -> {
-            CompletedTasks data = getEntityData(ctx.player(), ModCapabilities.COMPLETED_TASKS);
-            if (msg.remove()) {
-                data.removeCompletedTask(msg.taskId());
-            } else {
-                data.addCompletedTask(msg.taskId());
-            }
-            setEntityData(ctx.player(), ModCapabilities.COMPLETED_TASKS, data);
+            ctx.player().getCapability(ModCapabilities.COMPLETED_TASKS).ifPresent(data -> {
+                if (msg.remove()) {
+                    data.removeCompletedTask(msg.taskId());
+                } else {
+                    data.addCompletedTask(msg.taskId());
+                }
+            });
         }, ctx);
     }
 
     public void syncKnownWhisper(SyncKnownWhisperToClient msg, ForgePayloadContext ctx) {
         handleDataOnNetwork(() -> {
-            KnownWindWhispers data = getEntityData(ctx.player(), ModCapabilities.KNOWN_WIND_WHISPERS);
-            for (int i : msg.whisperIds()) {
-                data.addKnownWhisper(i);
-            }
-            setEntityData(ctx.player(), ModCapabilities.KNOWN_WIND_WHISPERS, data);
+            ctx.player().getCapability(ModCapabilities.KNOWN_WIND_WHISPERS).ifPresent(data -> {
+                for (int i : msg.whisperIds()) {
+                    data.addKnownWhisper(i);
+                }
+            });
         }, ctx);
     }
 
@@ -349,37 +347,18 @@ public class ClientPayloadHandler implements IClientPayloadHandler {
         }
     }
 
-    @SuppressWarnings("unchecked")
-    private static <T> T getEntityData(net.minecraft.world.entity.Entity entity, Object attachmentKey) {
-        try {
-            Method method = entity.getClass().getMethod("getData", attachmentKey.getClass());
-            return (T) method.invoke(entity, attachmentKey);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Entity data API not available during network sync", e);
-        }
-    }
-
-    private static void setEntityData(net.minecraft.world.entity.Entity entity, Object attachmentKey, Object data) {
-        for (Method method : entity.getClass().getMethods()) {
-            if (method.getName().equals("setData") && method.getParameterCount() == 2) {
-                try {
-                    method.invoke(entity, attachmentKey, data);
-                    return;
-                } catch (ReflectiveOperationException e) {
-                    throw new IllegalStateException("Failed to set entity data during network sync", e);
-                }
-            }
-        }
-        throw new IllegalStateException("Entity data API not available during network sync");
-    }
-
     private void handleDataOnNetwork(Runnable run, final ForgePayloadContext ctx) {
-        ctx.enqueueWork(run)
-                .exceptionally(e -> {
-                    LogUtils.getLogger().error("Dive Into the Abyss networking failed{}", e.getMessage());
-                    ctx.disconnect(Component.literal("Dive Into the Abyss networking failed"));
-                    return null;
-                });
+        ctx.enqueueWork(() -> {
+            Minecraft mc = Minecraft.getInstance();
+            if (mc.player == null || mc.level == null) {
+                LOGGER.debug("Client player not ready, packet ignored");
+                return;
+            }
+            run.run();
+        }).exceptionally(e -> {
+            LOGGER.error("Dive Into the Abyss networking failed", e);
+            return null;
+        });
         ctx.setPacketHandled();
     }
 }

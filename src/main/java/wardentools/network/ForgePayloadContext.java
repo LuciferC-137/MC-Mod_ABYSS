@@ -3,6 +3,7 @@ package wardentools.network;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.network.NetworkEvent;
+import wardentools.client.ClientActionsHandler;
 
 import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
@@ -48,13 +49,11 @@ public class ForgePayloadContext {
     }
 
     private static Player resolveClientPlayer() {
-        try {
-            Class<?> minecraftClass = Class.forName("net.minecraft.client.Minecraft");
-            Object minecraft = minecraftClass.getMethod("getInstance").invoke(null);
-            return (Player) minecraftClass.getField("player").get(minecraft);
-        } catch (ReflectiveOperationException e) {
-            throw new IllegalStateException("Client player is unavailable for packet handling", e);
+        Player player = ClientActionsHandler.getPlayer();
+        if (player == null) {
+            throw new IllegalStateException("Client player is unavailable for packet handling");
         }
+        return player;
     }
 }
 

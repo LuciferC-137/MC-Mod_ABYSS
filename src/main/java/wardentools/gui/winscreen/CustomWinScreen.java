@@ -232,6 +232,7 @@ public class CustomWinScreen extends Screen {
 
    public void render(@NotNull GuiGraphics graphics, int x, int y, float a) {
       this.scroll = Math.max(0.0F, this.scroll + a * this.scrollSpeed);
+      this.renderBackground(graphics, x, y, a);
       super.render(graphics, x, y, a);
       int i = this.width / 2 - 128;
       int j = this.height + 50;

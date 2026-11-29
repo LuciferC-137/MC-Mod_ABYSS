@@ -102,6 +102,7 @@ public class ChoiceScreen extends Screen {
    }
 
    public void render(@NotNull GuiGraphics graphics, int x, int y, float a) {
+      this.renderBackground(graphics, x, y, a);
       super.render(graphics, x, y, a);
       RenderSystem.enableBlend();
       RenderSystem.blendFunc(GlStateManager.SourceFactor.ZERO, GlStateManager.DestFactor.ONE_MINUS_SRC_COLOR);

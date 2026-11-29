@@ -21,6 +21,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.control.BodyRotationControl;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.LookAtPlayerGoal;
 import net.minecraft.world.entity.ai.goal.WaterAvoidingRandomStrollGoal;
@@ -53,7 +54,6 @@ import wardentools.network.payloads.special_effects.ThemeIncarnationStop;
 import wardentools.sounds.ModSounds;
 import wardentools.utils.SaveUtils;
 
-import java.lang.reflect.Field;
 import java.util.Objects;
 
 public class ContagionIncarnationEntity extends ContagionIncarnationPartManager implements Enemy {
@@ -110,7 +110,6 @@ public class ContagionIncarnationEntity extends ContagionIncarnationPartManager 
         this.bossEvent.setPlayBossMusic(false);
         this.xpReward = 200;
         this.setPersistenceRequired();
-        this.overrideDefaultParameters();
         this.moveControl = new IncarnationMoveControl(this);
         this.setHasBeenSummonedByCatalyst(false);
         this.noCulling = true;
@@ -512,21 +511,14 @@ public class ContagionIncarnationEntity extends ContagionIncarnationPartManager 
         return false;
     }
 
-    private void overrideDefaultParameters() {
-        try {
-            Field field = Mob.class.getDeclaredField("bodyRotationControl");
-            field.setAccessible(true);
-            field.set(this, new IncarnationBodyRotationControl(this));
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            LOGGER.error("Failed to set custom body rotation control for Contagion Incarnation.", e);
-        }
-        try {
-            Field field = Entity.class.getDeclaredField("eyeHeight");
-            field.setAccessible(true);
-            field.set(this, 4.5F);
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            LOGGER.error("Failed to set custom eye height for Contagion Incarnation.", e);
-        }
+    @Override
+    protected @NotNull BodyRotationControl createBodyControl() {
+        return new IncarnationBodyRotationControl(this);
+    }
+
+    @Override
+    protected float getStandingEyeHeight(@NotNull Pose pose, @NotNull EntityDimensions dimensions) {
+        return 4.5F;
     }
 
     @Override
