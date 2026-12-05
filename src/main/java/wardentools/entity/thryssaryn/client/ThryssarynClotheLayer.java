@@ -26,7 +26,7 @@ public class ThryssarynClotheLayer extends RenderLayer<ThryssarynEntity, Thryssa
     public void render(@NotNull PoseStack poseStack, @NotNull MultiBufferSource buffer, int packedLight,
                        @NotNull ThryssarynEntity thryssaryn, float limbSwing, float limbSwingAmount,
                        float partialTicks, float ageInTicks, float netHeadYaw, float headPitch) {
-
+        poseStack.scale(1.05F, 1.05F, 1.05F);
         this.getParentModel().renderToBuffer(poseStack, buffer.getBuffer(SHELL), packedLight,
                 LivingEntityRenderer.getOverlayCoords(thryssaryn, 0.0F));
     }
