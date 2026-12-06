@@ -1,4 +1,4 @@
-// 1.21.1	2026-02-07T13:00:48.56295305	Item Models: wardentools
+// 1.21.1	2026-12-06T17:17:52.033312968	Item Models: wardentools
 6a9db753a124b22ae6f31a1af1eeace9fbfc4dcc assets/wardentools/models/item/abyssalite_bricks_slab.json
 dcc7c39981fad44e192e33c1a7a593472d27c0df assets/wardentools/models/item/abyssalite_bricks_stair.json
 cf86330192e686513926d5c33ec5361bb2b9bd19 assets/wardentools/models/item/abyssalite_bricks_wall.json
@@ -99,6 +99,7 @@ ae09e5b6948789b0a70a6768577e081538204957 assets/wardentools/models/item/dusk_wil
 3cb6654a7cb7ca4c5c4b425c32def2c69be6161a assets/wardentools/models/item/dying_protector_heart.json
 18cfb567ddc521e9cedccf8bd8a639c136da9450 assets/wardentools/models/item/dysfunctionning_catalyst.json
 e132a841ade458e1fba92f9890b565e60eb931b1 assets/wardentools/models/item/echo_cristal.json
+8c6ecc089f6812cf602f2ed6c049c3d7bd22b839 assets/wardentools/models/item/firefly_hut.json
 e581645fdb16072672721f30a8410190d506bd20 assets/wardentools/models/item/golem_stone.json
 4e89426c6145ff7a533571546c1cb79bec6866c9 assets/wardentools/models/item/gramophone.json
 a4bb62360a91d985e4cc67caf43ff4f771f402f0 assets/wardentools/models/item/grass_purple_soil.json

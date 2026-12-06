@@ -98,6 +98,7 @@ public class ClientModEvents {
 				BlockRegistry.AURORA_NENUPHAR.get());
 		event.register(ContextColorMethods::getVerdantGrassColor,
 				BlockRegistry.VERDANT_GRASS.get());
+		event.register(FireflyHut::getColor, BlockRegistry.FIREFLY_HUT.get());
 
 		ItemBlockRenderTypes.setRenderLayer(BlockRegistry.DARKGRASS_BLOCK.get(),
 				RenderType.cutoutMipped());
@@ -107,6 +108,8 @@ public class ClientModEvents {
 				RenderType.cutoutMipped());
 		ItemBlockRenderTypes.setRenderLayer(BlockRegistry.VERDANT_GRASS.get(),
 				RenderType.cutoutMipped());
+		ItemBlockRenderTypes.setRenderLayer(BlockRegistry.FIREFLY_HUT.get(),
+				RenderType.translucent());
 	}
 
 	@SubscribeEvent
@@ -116,6 +119,7 @@ public class ClientModEvents {
 		event.register(DarkGrassBlock::getColor, ItemRegistry.DARKGRASS_BLOCK.get());
 		event.register(GrassPurpleSoil::getColor, ItemRegistry.GRASS_PURPLE_SOIL.get());
 		event.register(AuroraNenupharBlock::getColor, ItemRegistry.AURORA_NENUPHAR.get());
+		event.register(FireflyHut::getColor, ItemRegistry.FIREFLY_HUT.get());
 	}
 
 	@SubscribeEvent

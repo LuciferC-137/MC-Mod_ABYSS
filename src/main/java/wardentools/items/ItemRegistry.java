@@ -833,4 +833,8 @@ public class ItemRegistry {
 	public static final DeferredItem<BlockItem> VERDANT_GRASS =
 			ITEMS.register("verdant_grass",
 					() -> new BlockItem(BlockRegistry.VERDANT_GRASS.get(), new Item.Properties()));
+
+	public static final DeferredItem<BlockItem> FIREFLY_HUT =
+			ITEMS.register("firefly_hut",
+					() -> new BlockItem(BlockRegistry.FIREFLY_HUT.get(), new Item.Properties()));
 }

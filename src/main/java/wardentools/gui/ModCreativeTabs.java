@@ -2,12 +2,15 @@ package wardentools.gui;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.*;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import wardentools.ModMain;
-import wardentools.items.armors.ArmorRegistry;
 import wardentools.items.ItemRegistry;
+import wardentools.items.armors.ArmorRegistry;
 
 import java.lang.reflect.Field;
 import java.util.*;
@@ -218,6 +221,7 @@ public class ModCreativeTabs {
         addItemToTag(Tag.MISC, ItemRegistry.GOLEM_STONE);
         addItemToTag(Tag.MISC, ItemRegistry.ANCIENT_CITADEL_MAP);
         addItemToTag(Tag.MISC, ItemRegistry.LUTH);
+        addItemToTag(Tag.MISC, ItemRegistry.FIREFLY_HUT);
 
         addItemToTag(Tag.DISC, ItemRegistry.ABYSS_MUSIC_DISC);
         addItemToTag(Tag.DISC, ItemRegistry.INCARNATION_MUSIC_DISC);

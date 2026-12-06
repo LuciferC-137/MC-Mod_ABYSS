@@ -1,10 +1,10 @@
 package wardentools.datagen.loot;
 
 import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.BlockLootSubProvider;
-import net.minecraft.core.Holder;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
@@ -104,6 +104,7 @@ public class ModBlockLootTables extends BlockLootSubProvider {
 		this.addDropSelf(BlockRegistry.DUSK_WILLOW_FENCE_GATE);
 		this.addDropSelf(BlockRegistry.DUSK_WILLOW_TRAPDOOR);
 		this.addDropSelf(BlockRegistry.AURORA_NENUPHAR);
+		this.addDropSelf(BlockRegistry.FIREFLY_HUT);
 
     	this.addDropSelf(BlockRegistry.PROTECTOR_INVOKER);
 		this.addDropSelf(BlockRegistry.CONTAGION_INCARNATION_SKULL);
@@ -218,7 +219,7 @@ public class ModBlockLootTables extends BlockLootSubProvider {
 				block -> createBlueBushLoot(BlockRegistry.BLUE_BUSH, ItemRegistry.BLUE_GLOW_BERRIES));
     }
 
-    private void addDropSelf(DeferredBlock<Block> block) {
+    private void addDropSelf(DeferredBlock<? extends Block> block) {
 		this.dropSelf(block.get());
     }
 

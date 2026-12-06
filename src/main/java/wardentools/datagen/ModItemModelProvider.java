@@ -17,9 +17,9 @@ import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import wardentools.ModMain;
-import wardentools.items.armors.ArmorRegistry;
 import wardentools.block.BlockRegistry;
 import wardentools.items.ItemRegistry;
+import wardentools.items.armors.ArmorRegistry;
 
 import java.util.LinkedHashMap;
 
@@ -217,6 +217,8 @@ public class ModItemModelProvider extends ItemModelProvider {
                 ResourceLocation.fromNamespaceAndPath(ModMain.MOD_ID, "block/darkgrass_block"));
         withExistingParent(BlockRegistry.GRASS_PURPLE_SOIL.getId().getPath(),
                 ResourceLocation.fromNamespaceAndPath(ModMain.MOD_ID, "block/grass_purple_soil"));
+        withExistingParent(BlockRegistry.FIREFLY_HUT.getId().getPath(),
+                ResourceLocation.fromNamespaceAndPath(ModMain.MOD_ID, "block/firefly_hut"));
 
         //Items that use custom methods
         fenceItem(BlockRegistry.DARKTREE_FENCE, BlockRegistry.DARKTREE_PLANKS);

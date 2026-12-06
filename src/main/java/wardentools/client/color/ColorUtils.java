@@ -56,4 +56,18 @@ public class ColorUtils {
         return new float[]{r, g, b};
     }
 
+    public static int desaturate(int color, float factor) {
+        float r = getRed(color) / 255f;
+        float g = getGreen(color) / 255f;
+        float b = getBlue(color) / 255f;
+
+        float gray = (r + g + b) / 3f;
+
+        r = r + (gray - r) * factor;
+        g = g + (gray - g) * factor;
+        b = b + (gray - b) * factor;
+
+        return rgbToHex((int)(r * 255), (int)(g * 255), (int)(b * 255));
+    }
+
 }

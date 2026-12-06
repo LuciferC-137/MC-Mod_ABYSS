@@ -1,0 +1,21 @@
+{
+  "variants": {
+    "": [
+      {
+        "model": "wardentools:block/firefly_hut"
+      },
+      {
+        "model": "wardentools:block/firefly_hut",
+        "y": 90
+      },
+      {
+        "model": "wardentools:block/firefly_hut",
+        "y": 180
+      },
+      {
+        "model": "wardentools:block/firefly_hut",
+        "y": 270
+      }
+    ]
+  }
+}

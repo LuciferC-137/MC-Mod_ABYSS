@@ -1,7 +1,5 @@
 package wardentools.block;
 
-import java.util.Optional;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.valueproviders.UniformInt;
@@ -16,10 +14,10 @@ import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.SculkSensorPhase;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.neoforged.neoforge.registries.DeferredBlock;
+import net.neoforged.neoforge.registries.DeferredRegister;
 import wardentools.ModMain;
 import wardentools.block.depthvines.DepthVines;
 import wardentools.block.depthvines.DepthVinesBlock;
@@ -28,6 +26,8 @@ import wardentools.block.sculktendril.SculkTendrilBlock;
 import wardentools.fluid.FluidRegistry;
 import wardentools.misc.Crystal;
 import wardentools.worldgen.features.ModConfiguredFeatures;
+
+import java.util.Optional;
 
 public class BlockRegistry {
 	public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(ModMain.MOD_ID);
@@ -858,6 +858,18 @@ public class BlockRegistry {
 					.noOcclusion()
 					.noCollission()
 					.lightLevel((state) -> 6)
+			));
+
+	public static final DeferredBlock<FireflyHut> FIREFLY_HUT = BLOCKS.register("firefly_hut",
+			() -> new FireflyHut(BlockBehaviour.Properties.of()
+					.forceSolidOn()
+					.requiresCorrectToolForDrops()
+					.strength(3.5F)
+					.sound(SoundType.CHERRY_WOOD_HANGING_SIGN)
+					.lightLevel((state) -> 15)
+					.noOcclusion()
+					.pushReaction(PushReaction.DESTROY)
+					.randomTicks()
 			));
 
     private static boolean never(BlockState state, BlockGetter level, BlockPos pos) {
